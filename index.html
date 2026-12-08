@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Aisyah</title>
+<meta name="claude:search" content="A little handmade scrapbook website for a long distance partner. It has a cover with two houses joined by a string, a count of days together, a countdown to the next anniversary, clocks for both time zones, a wall of taped polaroid memories, open-when letters in envelopes and a jar of reasons to pull from. It looks like a pink paper scrapbook with washi tape and handwriting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, handmade, like a note slipped in a bag
+   IDEA: a pink paper scrapbook: taped polaroids, envelopes, a jar of folded notes
+   PICTURE: two little houses far apart, tied by a red string with a heart riding it
+   COLOUR and TYPE: dusty rose paper, plum ink, one sharp coral red; Caveat hand + Nunito
+   LAYOUT: cover scene, clocks strip, polaroid scroller, envelope grid, jar, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f7dcd6,#2a1720);--paper:light-dark(#fff8f3,#3a2230);--ink:light-dark(#3b1f2b,#f6e3e6);--soft:light-dark(#7a5562,#cfa9b4);--red:light-dark(#e2384f,#ff6b7d);--tape:light-dark(#b9d3c2,#5c7d69);--tape2:light-dark(#f2c46b,#a27f3b);--line:light-dark(#e9b9b2,#57364a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 0);background-size:22px 22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.hand{font-family:Caveat,cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(52px,9vw,96px)}h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:60ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.env:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.cover p.lead{font-size:18px;max-width:34ch;margin:14px 0 22px}
+.count{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--paper);padding:12px 16px;border-radius:14px;box-shadow:0 2px 0 var(--line);transform:rotate(-1deg)}
+.chip:nth-child(2){transform:rotate(1.2deg)}
+.chip b{display:block;font:700 34px/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.chip span{font-size:13px;color:var(--soft)}
+.scene{position:relative;min-height:340px;aspect-ratio:16/11}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes ride{0%,100%{offset-distance:12%}50%{offset-distance:88%}}
+.rider{offset-path:path("M95 205 C 230 330, 410 330, 545 205");animation:ride 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rider{animation:none;offset-distance:50%}}
+/* clocks */
+.clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+.clock{background:var(--paper);border-radius:16px;padding:18px 20px;border:2px dashed var(--line)}
+.clock .t{font:700 46px/1 Caveat,cursive;white-space:nowrap}
+.clock .w{color:var(--soft);font-size:14px}
+/* polaroids */
+.strip{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 30px;scrollbar-width:thin}
+.pol{flex:0 0 clamp(220px,28vw,280px);scroll-snap-align:center;background:#fffdf9;color:#3b1f2b;padding:14px 14px 18px;box-shadow:0 10px 24px -12px #3b1f2b88;position:relative}
+.pol:nth-child(odd){transform:rotate(-2.2deg)}.pol:nth-child(even){transform:rotate(1.8deg)}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--tape);opacity:.85;transform:rotate(-4deg)}
+.pol:nth-child(3n)::before{background:var(--tape2)}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;font:600 13px Nunito;color:#fff;padding:16px}
+.ph{overflow:hidden}.ph:has(img){padding:0;display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pol .cap{font:700 24px/1.1 Caveat,cursive;margin-top:12px}
+.pol .d{font-size:13px;color:#7a5562}
+.nav{display:flex;gap:10px;margin-top:4px}
+.nav button,.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:800}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+/* envelopes */
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
+.env{position:relative;aspect-ratio:3/2;border:0;border-radius:6px;background:var(--paper);box-shadow:0 6px 0 var(--line);overflow:hidden;display:grid;place-items:end center;padding:0 12px 16px;text-align:center}
+.env::before{content:"";position:absolute;inset:0 0 auto 0;height:58%;background:color-mix(in srgb,var(--red) 16%,var(--paper));clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .3s}
+.env:hover::before{transform:translateY(-6px)}
+.env .seal{position:absolute;top:44%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px}
+.env .lab{font:700 23px/1.1 Caveat,cursive;position:relative}
+.env.read .seal{background:var(--soft)}
+dialog{border:0;border-radius:10px;max-width:min(560px,92vw);padding:0;background:#fffdf9;color:#3b1f2b;box-shadow:0 30px 60px -20px #000a}
+dialog::backdrop{background:#3b1f2b99}
+.letter{padding:30px 28px 22px;background:repeating-linear-gradient(#fffdf9 0 33px,#f0d4cf 33px 34px);font:600 24px/34px Caveat,cursive}
+.letter h3{font-size:32px;margin:0 0 8px;color:#e2384f}
+.letter p{margin:0 0 34px;white-space:pre-line}
+.letter .btn{font:800 15px Nunito;border-color:#3b1f2b}
+/* jar */
+.jarbox{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.jar svg{width:100%;height:auto;display:block}
+.note{background:var(--paper);padding:22px 24px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 8px 20px -14px #000;min-height:120px}
+.note .hand{font-size:clamp(28px,4vw,38px);font-weight:500}
+.note small{display:block;color:var(--soft);margin-top:8px}
+footer{text-align:center;padding:40px 16px 60px;color:var(--soft)}
+footer .hand{font-size:34px;color:var(--ink)}
+.sample{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.cover,.jarbox{grid-template-columns:1fr}.clocks{grid-template-columns:1fr}.scene{min-height:0}.jar{max-width:200px;margin:0 auto}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap cover">
+  <div>
+    <p class="hand" style="font-size:28px;color:var(--red)">hi sayang,</p>
+    <h1>For Aisyah, from far away</h1>
+    <p class="lead">No birthday, no anniversary. Just because. A little scrapbook so you can carry us around. Open a letter when you need one, pull a note from the jar, and count the days with me.</p>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="scene" aria-label="Two little houses far apart, tied together by a red string with a heart sliding along it">
+    <svg viewBox="0 0 640 440" aria-hidden="true">
+      <defs><g id="house"><path d="M-55 0h110v-80l-55-48-55 48z" fill="var(--paper)"/><path d="M-66-74 0-134 66-74" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="-16" y="-44" width="32" height="44" rx="4" fill="var(--red)"/><rect x="-42" y="-70" width="22" height="20" rx="3" fill="var(--tape2)"/><rect x="20" y="-70" width="22" height="20" rx="3" fill="var(--tape2)"/><ellipse cx="0" cy="8" rx="78" ry="10" fill="var(--ink)" opacity=".12"/></g></defs>
+      <path d="M0 360 Q160 320 320 352 T640 340 V440 H0z" fill="var(--line)"/>
+      <circle cx="320" cy="96" r="38" fill="var(--tape2)" opacity=".55"/>
+      <g fill="var(--paper)" opacity=".8"><circle cx="150" cy="80" r="3"/><circle cx="480" cy="60" r="3"/><circle cx="560" cy="120" r="2"/><circle cx="70" cy="140" r="2"/></g>
+      <use href="#house" x="95" y="330"/><use href="#house" x="545" y="330"/>
+      <path d="M95 205 C 230 330, 410 330, 545 205" fill="none" stroke="var(--red)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <text x="95" y="396" text-anchor="middle" font-family="Caveat" font-size="30" font-weight="700" fill="var(--ink)" id="lblMe">me</text>
+      <text x="545" y="396" text-anchor="middle" font-family="Caveat" font-size="30" font-weight="700" fill="var(--ink)" id="lblHer">you</text>
+    </svg>
+    <svg viewBox="0 0 640 440" aria-hidden="true"><g class="rider"><path d="M0 10 C-22 -6 -14 -26 0 -14 C14 -26 22 -6 0 10z" fill="var(--red)" transform="scale(1.4)"/></g></svg>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Right now, here and there</h2>
+  <p class="sub">So you always know if I'm asleep, eating, or thinking about you (that one is always).</p>
+  <div class="clocks" id="clocks"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Little pieces of us</h2>
+  <p class="sub">Some of my favourite moments. Scroll sideways.</p>
+  <div class="strip" id="strip"></div>
+  <div class="nav"><button id="prev" aria-label="Previous memory">‹ back</button><button id="next" aria-label="Next memory">next ›</button></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Open when…</h2>
+  <p class="sub">Each envelope is for a different kind of day. No peeking ahead (okay, maybe a little).</p>
+  <div class="envs" id="envs"></div>
+</div></section>
+
+<section class="band"><div class="wrap jarbox">
+  <div class="jar"><svg viewBox="0 0 200 240" aria-hidden="true">
+    <rect x="58" y="10" width="84" height="26" rx="6" fill="var(--red)"/>
+    <path d="M50 40h100q18 0 18 22v140q0 30-30 30H62q-30 0-30-30V62q0-22 18-22z" fill="var(--paper)" opacity=".75" stroke="var(--ink)" stroke-width="5"/>
+    <g id="folds"></g>
+    <path d="M52 70v110" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  </svg></div>
+  <div>
+    <h2>Reasons I love you</h2>
+    <p class="sub">The jar never runs out. Pull one whenever you like.</p>
+    <div class="note" aria-live="polite"><div class="hand" id="reason">Tap the button and a note will unfold here.</div><small id="rcount"></small></div>
+    <p style="margin-top:18px"><button class="btn red" id="pull">Pull a note from the jar</button></p>
+  </div>
+</div></section>
+
+<dialog id="dlg"><div class="letter"><h3 id="dT"></h3><p id="dB"></p><button class="btn" id="dClose">Fold it back up</button></div></dialog>
+
+<footer><div class="hand">I'm always just one string away.</div><p>made with love by haikal</p></footer>
+
+<script>
+{
+/* ======= EDIT EVERYTHING BELOW: this is the whole scrapbook ======= */
+const DATA = {
+  me:  {name:"haikal", tz:"Asia/Kuala_Lumpur", place:"Kuala Lumpur"},
+  her: {name:"Aisyah", tz:"Asia/Kuala_Lumpur", place:"wherever you are"},
+  metOn:   "2024-10-23",   // the day we met / got together
+  memories: [
+    {cap:"The day we got together", date:"23 Oct 2024", color:"#e2384f", img:"photos/together.jpg", pos:"center 58%"},
+    {cap:"Rainy days", date:"", color:"#7a9e88", img:"photos/rainy.jpg", ratio:"4/3"},
+    {cap:"Night market", date:"", color:"#d79b2f", img:"photos/nightmarket.jpg", pos:"40% 50%"},
+    {cap:"Our long call", date:"", color:"#8a5a9c", img:"photos/longcall.jpg", pos:"center 45%"},
+    {cap:"Dating speedrun", date:"", color:"#3b1f2b", img:"photos/speedrun.jpg", pos:"center 55%"}
+  ],
+  letters: [
+    {when:"you miss me", body:"I miss you too, probably more right now.\nClose your eyes and remember the last hug. I'm still holding on to it."},
+    {when:"you can't sleep", body:"Put on our song, pull the blanket up, and text me even if it's late.\nIf I'm asleep, I'll wake up happy to see it."},
+    {when:"you've had a bad day", body:"Today doesn't get to decide how amazing you are.\nEat something nice, drink water, and let me spoil you on call tonight."},
+    {when:"you need a laugh", body:"Remember that time we got completely lost and blamed the map?\nWe're still a great team. Mostly."},
+    {when:"you're proud of yourself", body:"I KNEW you'd do it. I'm the loudest one cheering, even from here."},
+    {when:"you're counting the days", body:"Look at the top of this page. Every day it gets smaller. We're nearly there."}
+  ],
+  reasons: [
+    "The way you say my name when you're sleepy.",
+    "You remember the tiny things I forget I told you.",
+    "You make even boring days feel like an adventure.",
+    "How you laugh at your own jokes before finishing them.",
+    "You're kind to everyone, even the rude waiter.",
+    "You make distance feel small.",
+    "Your good morning texts are my alarm clock.",
+    "You believe in me more than I do."
+  ]
+};
+/* ================================================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+
+$("lblMe").textContent=DATA.me.name;$("lblHer").textContent=DATA.her.name;
+
+const together=Math.round((today()-day(DATA.metOn))/864e5);
+const m0=day(DATA.metOn),t0=today();
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
+let ann=new Date(t0.getFullYear(),m0.getMonth(),m0.getDate());if(ann<t0)ann.setFullYear(ann.getFullYear()+1);
+const nth=ann.getFullYear()-m0.getFullYear();
+$("count").innerHTML=
+  `<div class="chip"><b>${together.toLocaleString()} days</b><span>together, since 23 Oct 2024</span></div>`+
+  `<div class="chip"><b id="cd"></b><span id="cdl"></span></div>`;
+function countdown(){
+  const d=Math.round((ann-today())/864e5);
+  if(d===0){$("cd").textContent="Today!";$("cdl").textContent="happy "+ord(nth)+" year together";return}
+  $("cd").textContent=`${d} ${d===1?"day":"days"}`;
+  $("cdl").textContent=`until our ${ord(nth)} year together (${ann.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})})`;
+}
+countdown();const cdTimer=setInterval(countdown,60000);
+
+function tick(){
+  const now=new Date();
+  $("clocks").innerHTML=[DATA.me,DATA.her].map(p=>{
+    const t=now.toLocaleTimeString([], {timeZone:p.tz,hour:"numeric",minute:"2-digit"});
+    const h=+now.toLocaleString("en-GB",{timeZone:p.tz,hour:"2-digit",hour12:false});
+    const mood=h<6?"probably asleep":h<12?"morning time":h<18?"afternoon":h<22?"evening":"should be asleep";
+    return `<div class="clock"><div class="hand" style="font-size:26px">${esc(p.name)}</div><div class="t">${esc(t)}</div><div class="w">${esc(p.place)} · ${mood}</div></div>`;
+  }).join("");
+}
+tick();const clockTimer=setInterval(tick,30000);
+
+$("strip").innerHTML=DATA.memories.map(m=>`<figure class="pol" style="margin:0">
+  <div class="ph" style="background:${esc(m.color)}${m.ratio?";aspect-ratio:"+esc(m.ratio):""}">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.cap)}" style="object-position:${esc(m.pos||"center")}">`:"photo goes here"}</div>
+  <figcaption><div class="cap">${esc(m.cap)}</div><div class="d">${esc(m.date)}</div></figcaption></figure>`).join("");
+const strip=$("strip");let idx=0;
+function go(d){const items=strip.children;idx=Math.max(0,Math.min(items.length-1,idx+d));items[idx].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+document.addEventListener("keydown",e=>{if($("dlg").open)return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+
+let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem("aisyah-read")||"[]"))}catch(e){}
+function drawEnvs(){$("envs").innerHTML=DATA.letters.map((l,i)=>`<button class="env${readSet.has(i)?" read":""}" data-i="${i}"><span class="seal">♥</span><span class="lab">Open when ${esc(l.when)}</span></button>`).join("")}
+drawEnvs();
+$("envs").addEventListener("click",e=>{const b=e.target.closest(".env");if(!b)return;const i=+b.dataset.i,l=DATA.letters[i];
+  $("dT").textContent="Open when "+l.when;$("dB").textContent=l.body;$("dlg").showModal();
+  readSet.add(i);try{localStorage.setItem("aisyah-read",JSON.stringify([...readSet]))}catch(e){}drawEnvs()});
+$("dClose").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+
+const cols=["var(--red)","var(--tape)","var(--tape2)","var(--soft)"];
+$("folds").innerHTML=Array.from({length:14},(_,i)=>`<rect x="${52+(i*37)%84}" y="${110+Math.floor(i/4)*26+(i%3)*6}" width="26" height="16" rx="3" fill="${cols[i%4]}" transform="rotate(${(i*29)%50-25} ${65+(i*37)%84} ${118+Math.floor(i/4)*26})"/>`).join("");
+let bag=[],pulled=0;
+$("pull").onclick=()=>{if(!bag.length)bag=DATA.reasons.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $("reason").textContent=DATA.reasons[bag.pop()];pulled++;$("rcount").textContent=`note #${pulled}, there are always more`};
+}
+</script>
+</body>
+</html>
